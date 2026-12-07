@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/index.css">
+
+        <title>Responsive Business Information</title>
+
+        <!-- =====================================================
+             TAMBAHAN BARU (ditempel di atas tampilan lama)
+             Semua class/ID baru memakai awalan sendiri supaya
+             tidak bentrok dengan code lama.
+             ===================================================== -->
+        <style>
+            /* ---------- Animasi Fade In (fitur 3) ---------- */
+            @keyframes fadeUp {
+                from { opacity: 0; transform: translateY(24px); }
+                to   { opacity: 1; transform: translateY(0); }
+            }
+
+            .isi,
+            .header-slider,
+            .footer {
+                animation: fadeUp 0.6s ease backwards;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .isi, .header-slider, .footer { animation: none; }
+            }
+
+            /* ---------- Sticky Navbar (fitur 4) ---------- */
+            .navbar-custom {
+                position: sticky;
+                top: 0;
+                z-index: 999;
+            }
+
+            /* ---------- Bayangan halus + sudut melengkung (fitur 1) ---------- */
+            .kotak,
+            .kotak-kuning,
+            .foto-galeri,
+            .kalkulator-cicilan {
+                border-radius: 15px;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            }
+
+            .kotak-kuning:hover,
+            .foto-galeri:hover {
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 18px var(--glow);
+            }
+
+            /* ---------- Jarak antar bagian (fitur 5) ---------- */
+            .container.isi.bagian {
+                margin-top: 30px;
+                margin-bottom: 30px;
+            }
+
+            .judul {
+                margin-bottom: 30px;
+            }
+
+            /* ---------- Garis pemisah halus (fitur 6) ---------- */
+            .garis-pemisah {
+                border: 0;
+                border-top: 1px solid #9aa0a6;
+                opacity: 0.35;
+                margin: 0;
+            }
+
+            /* ---------- Tombol hover naik (fitur 2) ---------- */
+            .footer .newsletter button,
+            .btn-hitung-cicilan,
+            .btn-popup,
+            .btn-popup-tutup,
+            .btn-melayang {
+                transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+                cursor: pointer;
+            }
+
+            .footer .newsletter button:hover,
+            .btn-hitung-cicilan:hover,
+            .btn-popup:hover,
+            .btn-popup-tutup:hover,
+            .btn-melayang:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+            }
+
+            /* ---------- Banner Promo Atas (fitur 12) ---------- */
+            .banner-promo-atas {
+                background-color: #0d6efd;
+                color: #ffffff;
+                font-weight: bold;
+                text-align: center;
+                font-size: 0.9rem;
+                line-height: 1.4;
+                padding: 8px 14px;
+            }
+
+            /* ---------- Kalkulator Cicilan (fitur 3 fungsional) ---------- */
+            .kalkulator-cicilan {
+                padding: 20px;
+                background-color: var(--kartu, #0F1A4A);
+                border: 1px solid var(--garis, #24367E);
+                color: var(--teks, #FFFFFF);
+            }
+
+            .kalkulator-form {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                align-items: flex-end;
+            }
+
+            .kalkulator-field {
+                flex: 1 1 200px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .kalkulator-field label {
+                font-weight: bold;
+                font-size: 0.9rem;
+            }
+
+            .kalkulator-field input,
+            .kalkulator-field select {
+                width: 100%;
+                height: 44px;
+                padding: 0 12px;
+                background-color: var(--kartu-kecil, #15235F);
+                color: var(--teks, #FFFFFF);
+                border: 1px solid var(--garis, #24367E);
+                border-radius: 10px;
+                font-size: 0.95rem;
+                outline: none;
+            }
+
+            .kalkulator-field select option {
+                background-color: var(--kartu, #0F1A4A);
+                color: #FFFFFF;
+            }
+
+            .kalkulator-field input:focus,
+            .kalkulator-field select:focus {
+                border-color: var(--biru-terang, #4DB5FF);
+                box-shadow: 0 0 0 3px var(--glow, rgba(77, 181, 255, 0.35));
+            }
+
+            .btn-hitung-cicilan {
+                flex: 0 0 auto;
+                height: 44px;
+                padding: 0 26px;
+                border: none;
+                border-radius: 10px;
+                background-color: var(--biru-terang, #4DB5FF);
+                color: var(--bg-gelap, #04051E);
+                font-weight: bold;
+                font-size: 0.95rem;
+            }
+
+            .kalkulator-hasil {
+                margin-top: 18px;
+                padding: 14px 16px;
+                text-align: center;
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: var(--biru-terang, #4DB5FF);
+                background-color: var(--kartu-kecil, #15235F);
+                border: 1px solid var(--garis, #24367E);
+                border-radius: 12px;
+            }
+
+            .kalkulator-catatan {
+                margin: 10px 0 0;
+                font-size: 0.8rem;
+                color: var(--teks-redup, #A9B8E0);
+                text-align: center;
+            }
+
+            @media (max-width: 575.98px) {
+                .btn-hitung-cicilan { width: 100%; flex: 1 1 100%; }
+                .kalkulator-hasil { font-size: 1.1rem; }
+            }
+
+            /* ---------- Tombol Melayang (fitur 4 fungsional) ---------- */
+            .tombol-melayang {
+                position: fixed;
+                right: 16px;
+                bottom: 16px;
+                z-index: 1100;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-end;
+            }
+
+            .btn-melayang {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 30px;
+                color: #ffffff;
+                font-weight: bold;
+                font-size: 0.95rem;
+                text-decoration: none;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            }
+
+            .btn-melayang:hover {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            .btn-melayang-wa {
+                background-color: #25D366;
+                padding: 12px 20px;
+            }
+
+            .btn-melayang-atas {
+                background-color: #0d6efd;
+                width: 46px;
+                height: 46px;
+                padding: 0;
+                font-size: 1.1rem;
+            }
+
+            /* ---------- Pop-up Promo (fitur 7, 9, 10) ---------- */
+            .popup-promo-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 2000;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 16px;
+                background-color: rgba(0, 0, 0, 0.65);
+            }
+
+            .popup-promo-overlay.tampil {
+                display: flex;
+            }
+
+            .popup-promo-box {
+                position: relative;
+                width: 100%;
+                max-width: 420px;
+                max-height: 92vh;
+                overflow-y: auto;
+                padding: 30px 22px 24px;
+                text-align: center;
+                background-color: var(--kartu, #0F1A4A);
+                color: var(--teks, #FFFFFF);
+                border: 1px solid var(--garis, #24367E);
+                border-radius: 15px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+                animation: fadeUp 0.4s ease backwards;
+            }
+
+            .popup-promo-box h3 {
+                font-size: 1.15rem;
+                font-weight: bold;
+                line-height: 1.5;
+                margin: 0 0 16px;
+            }
+
+            .btn-popup-tutup {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 34px;
+                height: 34px;
+                padding: 0;
+                border: 1px solid var(--garis, #24367E);
+                border-radius: 50%;
+                background-color: var(--kartu-kecil, #15235F);
+                color: #ffffff;
+                font-size: 1rem;
+                line-height: 1;
+            }
+
+            .popup-timer-label {
+                font-size: 0.85rem;
+                color: var(--teks-redup, #A9B8E0);
+                margin-bottom: 4px;
+            }
+
+            .popup-timer {
+                font-size: 1.8rem;
+                font-weight: bold;
+                letter-spacing: 1px;
+                color: var(--biru-terang, #4DB5FF);
+                font-variant-numeric: tabular-nums;
+                margin-bottom: 18px;
+            }
+
+            .popup-voucher {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px;
+                margin-bottom: 8px;
+                background-color: var(--kartu-kecil, #15235F);
+                border: 2px dashed var(--biru-terang, #4DB5FF);
+                border-radius: 12px;
+            }
+
+            .popup-voucher-kode {
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+
+            .popup-voucher-kode span {
+                color: var(--biru-terang, #4DB5FF);
+            }
+
+            .btn-popup {
+                display: inline-block;
+                border: none;
+                border-radius: 10px;
+                padding: 10px 18px;
+                font-weight: bold;
+                font-size: 0.9rem;
+                text-decoration: none;
+            }
+
+            .btn-popup-salin {
+                background-color: var(--biru-terang, #4DB5FF);
+                color: var(--bg-gelap, #04051E);
+            }
+
+            .btn-popup-ambil {
+                display: block;
+                margin-top: 14px;
+                padding: 13px 18px;
+                background-color: #25D366;
+                color: #ffffff;
+                font-size: 1rem;
+            }
+
+            .btn-popup-ambil:hover {
+                color: #ffffff;
+                text-decoration: none;
+            }
+
+            .popup-pesan-salin {
+                min-height: 22px;
+                font-size: 0.85rem;
+                font-weight: bold;
+                color: #7CF0A8;
+            }
+        </style>
+    </head>
+
+    <body id="top">
+
+        <!-- ============== BANNER PROMO ATAS (BARU) ================= -->
+        <div class="container isi">
+            <div class="banner-promo-atas" id="bannerPromoAtas">
+                🔥 PROMO: Gratis Ongkir + Gratis Tas Laptop - Sampai Minggu Ini Aja! | Kode: LAPTOP200
+            </div>
+        </div>
+
+        <!-- ============== NAVBAR HORIZONTAL ================= -->
+        <nav class="navbar navbar-expand-xl navbar-custom container">
+            <a class="navbar-brand" href="#top">Laptop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
+                aria-controls="menuUtama" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuUtama">
+                <ul class="navbar-nav align-items-xl-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#top">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#information">Information</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portofolio">Portofolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#program">Program</a>
+                    </li>
+                </ul>
+
+                <!-- Kolom Search -->
+                <form class="navbar-search" role="search" id="formCari" onsubmit="return false;">
+                    <svg class="ikon-cari" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                    </svg>
+                    <input type="search" id="inputCari" placeholder="Cari..." aria-label="Cari di halaman" autocomplete="off">
+                    <span class="hasil-hitung" id="hasilHitung"></span>
+                </form>
+
+                <!-- Widget Tanggal & Jam di Ujung Kanan Menu -->
+                <div class="navbar-datetime">
+                    <span class="tanggal" id="tanggalSekarang">Memuat tanggal...</span>
+                    <span class="jam" id="jamSekarang">00:00:00</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ============== SLIDER HEADER ================= -->
+        <div class="container">
+            <div id="headerSlider" class="carousel slide header-slider" data-bs-ride="carousel">
+
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#headerSlider" data-bs-slide-to="0"
+                        class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#headerSlider" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#headerSlider" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://picsum.photos/id/2/1200/400" alt="Slide 1">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h4>Koleksi Laptop Lengkap</h4>
+                            <p>Dari kelas bawah hingga modern, semua tersedia di sini.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/id/0/1200/400" alt="Slide 2">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h4>Selamat Datang di Toko Laptop</h4>
+                            <p>Toko laptop terbaik untuk kebutuhan kerja dan belajar.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="https://picsum.photos/id/3/1200/400" alt="Slide 3">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h4>Promo Spesial Bulan Ini</h4>
+                            <p>Dapatkan diskon menarik untuk setiap pembelian.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#headerSlider"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Sebelumnya</span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#headerSlider"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Berikutnya</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ============== JUDUL BERANDA ================= -->
+        <div class="container isi">
+            <h3 class="judul">Beranda</h3>
+        </div>
+
+        <!-- ============== SECTION: INFORMATION ================= -->
+        <div class="container isi bagian" id="information">
+            <div class="row align-items-stretch">
+
+                <!-- kolom kiri: 3 dari 12 -->
+                <div class="col-md-3">
+                    <div class="kotak">
+                        <h4>Toko Laptop Naufal Ramadhan
+Toko laptop terpercaya untuk pelajar, mahasiswa, & pekerja</h4>
+                        <h6>Contents</h6>
+                        <h6>Tentang Toko Laptop Naufal</h6>
+                        <h6>Produk Terbaru (per Desember 2026)</h6>
+                        <h6>Promo Yang Lagi Jalan</h6>
+
+                        <blockquote>
+                            "Laptop bagus itu bukan yang paling mahal, tapi yang paling pas buat kebutuhan lu."<br>
+                            -- Naufal Ramadhan, <cite>Owner toko</cite>
+                        </blockquote>
+
+                        <address style="font-style: normal;">Toko Laptop Naufal Ramadhan<br>
+                            Jln Sinyar 7 No. 123<br> Jakarta Pusat, DKI Jakarta 13220<br>
+                            (415) 555-0034
+                        </address>
+
+                        <h2>Contents</h2>
+                        <ul>
+                            <li><a href="#about">Tentang Toko Laptop Naufal</a></li>
+                            <li><a href="#recent">Produk Terbaru</a></li>
+                            <li><a href="#upcoming">Upcoming Events</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- kolom kanan: 9 dari 12 -->
+                <div class="col-md-9">
+                    <div class="kotak">
+                        <h4>Kenapa Beli Di Sini?</h4>
+
+                        <!-- baris nested pertama -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="kotak-kuning">
+                                    <p> Laptop dengan spesifikasi tinggi, prosesor kenceng, dan VGA mumpuni untuk bermain game dan editing video. Dijamin lancar tanpa patah-patah, cocok untuk gamer dan kreator konten yang butuh performa maksimal setiap hari.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="kotak-kuning">
+                                    <p>Melayani upgrade dan perbaikan laptop seperti ganti RAM, SSD, baterai, hingga instal ulang. Tersedia juga berbagai aksesoris lengkap seperti tas, mouse, keyboard, dan cooling pad dengan harga bersahabat untuk semua kalangan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- baris nested kedua -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="kotak-kuning">
+                                    <p>Pilihan laptop ringan, hemat baterai, dan ramah di kantong untuk kebutuhan pelajar dan mahasiswa. Cocok untuk mengerjakan tugas, mengikuti kelas online, browsing, hingga mengerjakan skripsi tanpa lemot dan tanpa ribet.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="kotak-kuning">
+                                    <p>Laptop dengan performa cepat dan stabil untuk menunjang pekerjaan sehari-hari. Cocok untuk kerja kantoran, ngoding, desain, hingga multitasking. Sudah dilengkapi garansi resmi dan siap langsung dipakai tanpa perlu setting tambahan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- garis pemisah (BARU) -->
+        <div class="container isi"><hr class="garis-pemisah"></div>
+
+        <!-- ============== SECTION: KALKULATOR CICILAN (BARU) ================= -->
+        <div class="container isi bagian" id="kalkulatorCicilan">
+            <h5>Kalkulator Cicilan</h5>
+            <div class="kalkulator-cicilan">
+                <div class="kalkulator-form">
+                    <div class="kalkulator-field">
+                        <label for="kalkHarga">Harga Laptop (Rp)</label>
+                        <input type="number" id="kalkHarga" value="5500000" min="0" step="50000" inputmode="numeric">
+                    </div>
+                    <div class="kalkulator-field">
+                        <label for="kalkBulan">Pilih Bulan</label>
+                        <select id="kalkBulan">
+                            <option value="3">3 bulan</option>
+                            <option value="6">6 bulan</option>
+                            <option value="12" selected>12 bulan</option>
+                            <option value="24">24 bulan</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-hitung-cicilan" id="kalkTombolHitung">Hitung</button>
+                </div>
+                <div class="kalkulator-hasil" id="kalkHasil" aria-live="polite">Klik "Hitung" untuk melihat cicilan</div>
+                <p class="kalkulator-catatan">Perkiraan cicilan tanpa bunga (harga dibagi jumlah bulan).</p>
+            </div>
+        </div>
+
+        <!-- garis pemisah (BARU) -->
+        <div class="container isi"><hr class="garis-pemisah"></div>
+
+       <div class="container isi bagian" id="gallery">
+    <h5>Gallery</h5>
+    <div class="row">
+        <div class="col-md-4">
+            <figure class="foto-galeri">
+                <img src="img/koleksi.jpg" alt="Foto Koleksi Laptop Terbaru">
+                <figcaption>Foto Koleksi Laptop Terbaru</figcaption>
+            </figure>
+        </div>
+        <div class="col-md-4">
+            <figure class="foto-galeri">
+                <img src="img/toko.jpg" alt="Suasana Toko Laptop">
+                <figcaption>Suasana Toko Laptop</figcaption>
+            </figure>
+        </div>
+        <div class="col-md-4">
+            <figure class="foto-galeri">
+                <img src="img/pameran.jpg" alt="Acara Pameran Bulanan">
+                <figcaption>Acara Pameran Bulanan</figcaption>
+            </figure>
+        </div>
+    </div>
+</div>
+
+        <!-- garis pemisah (BARU) -->
+        <div class="container isi"><hr class="garis-pemisah"></div>
+
+        <!-- ============== SECTION: PORTOFOLIO ================= -->
+        <div class="container isi bagian" id="portofolio">
+            <h5>Portofolio</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="kotak-kuning"><p>Proyek Pengadaan Laptop Sekolah 2024.</p></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="kotak-kuning"><p>Kerja sama dengan 20 sekolah dan kampus.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- garis pemisah (BARU) -->
+        <div class="container isi"><hr class="garis-pemisah"></div>
+
+        <!-- ============== SECTION: PROGRAM ================= -->
+        <div class="container isi bagian" id="program">
+            <h5>Program</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="kotak-kuning"><p>Program cicilan ringan pelajar.</p></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kotak-kuning"><p>Servis dan cek kesehatan laptop gratis.</p></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kotak-kuning"><p>Diskon spesial member setiap bulan.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============== FOOTER ================= -->
+        <footer class="container footer">
+            <div class="row">
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <h5>The Bookworm</h5>
+                    <p>
+                        Toko terpercaya sejak 2012 yang menyediakan
+                        koleksi lengkap untuk menemani
+                        perjalanan belajar dan kerja Anda.
+                    </p>
+                    <address>
+                        1345 Applewood Dr<br>
+                        Springfield, CA 94325<br>
+                        Telp: (415) 555-0034<br>
+                        Email: info@bookworm.com
+                    </address>
+                </div>
+
+                <div class="col-md-2 col-sm-6 mb-4">
+                    <h5>Tautan</h5>
+                    <ul>
+                        <li><a href="#top">Beranda</a></li>
+                        <li><a href="#information">Tentang Kami</a></li>
+                        <li><a href="#gallery">Galeri</a></li>
+                        <li><a href="#program">Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <h5>Ikuti Kami</h5>
+                    <div class="sosial mb-3">
+                        <a href="#" title="Facebook">FB</a>
+                        <a href="#" title="Instagram">IG</a>
+                        <a href="#" title="Twitter">TW</a>
+                        <a href="#" title="YouTube">YT</a>
+                    </div>
+
+                    <h5>Newsletter</h5>
+                    <form class="newsletter" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan!');">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Email Anda" required>
+                            <button type="submit">Kirim</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 <strong>The Bookworm Bookshop</strong>. All rights reserved | Design by <strong>Naufal Ramadhan</strong>
+            </div>
+        </footer>
+
+        <!-- ============== TOMBOL MELAYANG (BARU) ================= -->
+        <div class="tombol-melayang" id="tombolMelayang">
+            <button type="button" class="btn-melayang btn-melayang-atas" id="btnKeAtas" aria-label="Kembali ke atas">⬆️</button>
+            <a class="btn-melayang btn-melayang-wa" id="btnMelayangWA"
+                href="https://wa.me/6285714431165?text=Halo,%20mau%20tanya%20stok%20laptop"
+                target="_blank" rel="noopener">💬 Chat WA</a>
+        </div>
+
+        <!-- ============== POP-UP PROMO (BARU) ================= -->
+        <div class="popup-promo-overlay" id="popupPromoOverlay" role="dialog" aria-modal="true" aria-labelledby="popupPromoJudul">
+            <div class="popup-promo-box">
+                <button type="button" class="btn-popup-tutup" id="popupPromoTutup" aria-label="Tutup">✕</button>
+
+                <h3 id="popupPromoJudul">🎉 Promo Hari Ini! Diskon Rp 200.000 buat 5 pembeli pertama.</h3>
+
+                <div class="popup-timer-label">Berakhir Dalam:</div>
+                <div class="popup-timer" id="popupPromoTimer">03 : 00 : 00</div>
+
+                <div class="popup-voucher">
+                    <div class="popup-voucher-kode">Kode: <span id="popupPromoKode">LAPTOP200</span></div>
+                    <button type="button" class="btn-popup btn-popup-salin" id="popupPromoSalin">Salin Kode</button>
+                </div>
+                <div class="popup-pesan-salin" id="popupPromoPesan" aria-live="polite"></div>
+
+                <a class="btn-popup btn-popup-ambil" id="popupPromoAmbil"
+                    href="https://wa.me/6285714431165?text=Halo,%20mau%20ambil%20promo%20LAPTOP200"
+                    target="_blank" rel="noopener">Ambil Promo</a>
+            </div>
+        </div>
+
+        <script src="js/bootstrap.bundle.min.js"></script>
+
+        <!-- ===== SCRIPT TANGGAL & JAM ===== -->
+        <script>
+            function updateDateTime() {
+                const now = new Date();
+
+                const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+                    'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+                const hari = hariList[now.getDay()];
+                const tanggal = now.getDate();
+                const bulan = bulanList[now.getMonth()];
+                const tahun = now.getFullYear();
+
+                const jam = String(now.getHours()).padStart(2, '0');
+                const menit = String(now.getMinutes()).padStart(2, '0');
+                const detik = String(now.getSeconds()).padStart(2, '0');
+
+                // Format: Jumat, 4 Desember 2026
+                document.getElementById('tanggalSekarang').textContent = `${hari}, ${tanggal} ${bulan} ${tahun}`;
+                document.getElementById('jamSekarang').textContent = `${jam}:${menit}:${detik}`;
+            }
+
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+        </script>
+
+        <!-- ===== SCRIPT SMOOTH SCROLL + MENU AKTIF ===== -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const navLink = document.querySelectorAll('.navbar-custom .nav-link');
+                const navbar = document.querySelector('.navbar-custom');
+                const offset = (navbar ? navbar.offsetHeight : 70) + 20;
+
+                /* 1. Smooth scroll saat menu diklik */
+                navLink.forEach(function (link) {
+                    const targetId = link.getAttribute('href');
+                    if (!targetId || targetId === '#' || !targetId.startsWith('#')) return;
+
+                    link.addEventListener('click', function (e) {
+                        const target = document.querySelector(targetId);
+                        if (!target) return;
+
+                        e.preventDefault();
+
+                        const targetTop = targetId === '#top'
+                            ? 0
+                            : target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+                        history.pushState(null, '', targetId);
+                        setActiveMenu(link);
+
+                        // Tutup menu mobile setelah klik
+                        const collapseEl = document.getElementById('menuUtama');
+                        if (collapseEl && collapseEl.classList.contains('show')) {
+                            const bsCollapse = bootstrap.Collapse.getInstance(collapseEl)
+                                || new bootstrap.Collapse(collapseEl, { toggle: false });
+                            bsCollapse.hide();
+                        }
+                    });
+
+                    // Dukungan tombol Enter
+                    link.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            link.click();
+                        }
+                    });
+                });
+
+                /* 2. Fungsi set menu aktif */
+                function setActiveMenu(activeLink) {
+                    navLink.forEach(function (l) { l.classList.remove('active'); });
+                    if (activeLink) activeLink.classList.add('active');
+                }
+
+                /* 3. Highlight menu saat halaman digulung */
+                const section = [];
+                navLink.forEach(function (link) {
+                    const id = link.getAttribute('href');
+                    if (id && id.startsWith('#')) {
+                        const sec = document.querySelector(id);
+                        if (sec) section.push({ el: sec, link: link });
+                    }
+                });
+
+                function onScroll() {
+                    const scrollPos = window.pageYOffset + offset + 10;
+                    let current = section[0];
+
+                    section.forEach(function (s) {
+                        if (s.el.id !== 'top' && s.el.offsetTop <= scrollPos) current = s;
+                    });
+
+                    if ((window.innerHeight + window.pageYOffset) >= document.body.offsetHeight - 5) {
+                        current = section[section.length - 1];
+                    }
+                    if (current) setActiveMenu(current.link);
+                }
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            });
+        </script>
+
+        <!-- ===== SCRIPT SEARCH ===== -->
+        <script>
+            (function () {
+                const input = document.getElementById('inputCari');
+                const hitung = document.getElementById('hasilHitung');
+                const navbar = document.querySelector('.navbar-custom');
+                // Area yang dicari: semua konten di bawah navbar
+                const area = document.querySelectorAll('.isi, .header-slider .carousel-caption, .footer');
+                let hasil = [];
+                let posisi = -1;
+                let timer;
+
+                // Hapus tanda hasil pencarian sebelumnya
+                function bersihkan() {
+                    document.querySelectorAll('mark.hasil-cari').forEach(function (m) {
+                        const parent = m.parentNode;
+                        parent.replaceChild(document.createTextNode(m.textContent), m);
+                        parent.normalize();
+                    });
+                    hasil = [];
+                    posisi = -1;
+                    hitung.textContent = '';
+                    input.classList.remove('tidak-ada');
+                }
+
+                // Tandai semua teks yang cocok
+                function cari(kata) {
+                    bersihkan();
+                    kata = kata.trim();
+                    if (kata.length < 2) return;
+
+                    const pola = new RegExp(kata.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+
+                    area.forEach(function (el) {
+                        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+                            acceptNode: function (node) {
+                                if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                                // (diubah sedikit: option & textarea dilewati supaya dropdown kalkulator tidak rusak)
+                                if (node.parentNode.closest('script, style, option, textarea')) return NodeFilter.FILTER_REJECT;
+                                return NodeFilter.FILTER_ACCEPT;
+                            }
+                        });
+
+                        const nodes = [];
+                        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+                        nodes.forEach(function (node) {
+                            const teks = node.nodeValue;
+                            pola.lastIndex = 0;
+                            if (!pola.test(teks)) return;
+
+                            const frag = document.createDocumentFragment();
+                            let akhir = 0;
+                            teks.replace(pola, function (cocok, idx) {
+                                frag.appendChild(document.createTextNode(teks.slice(akhir, idx)));
+                                const mark = document.createElement('mark');
+                                mark.className = 'hasil-cari';
+                                mark.textContent = cocok;
+                                frag.appendChild(mark);
+                                hasil.push(mark);
+                                akhir = idx + cocok.length;
+                            });
+                            frag.appendChild(document.createTextNode(teks.slice(akhir)));
+                            node.parentNode.replaceChild(frag, node);
+                        });
+                    });
+
+                    if (hasil.length === 0) {
+                        hitung.textContent = '0';
+                        input.classList.add('tidak-ada');
+                        return;
+                    }
+                    lompat(0);
+                }
+
+                // Gulung ke hasil ke-n
+                function lompat(n) {
+                    if (!hasil.length) return;
+                    if (posisi >= 0) hasil[posisi].classList.remove('aktif');
+                    posisi = (n + hasil.length) % hasil.length;
+                    const el = hasil[posisi];
+                    el.classList.add('aktif');
+                    hitung.textContent = (posisi + 1) + '/' + hasil.length;
+
+                    const offset = (navbar ? navbar.offsetHeight : 70) + 40;
+                    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+
+                // Cari otomatis saat mengetik (jeda 300ms)
+                input.addEventListener('input', function () {
+                    clearTimeout(timer);
+                    timer = setTimeout(function () { cari(input.value); }, 300);
+                });
+
+                // Enter = hasil berikutnya, Shift+Enter = sebelumnya, Esc = hapus
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (!hasil.length) { cari(input.value); return; }
+                        lompat(posisi + (e.shiftKey ? -1 : 1));
+                    } else if (e.key === 'Escape') {
+                        input.value = '';
+                        bersihkan();
+                    }
+                });
+
+                // Tombol x bawaan input search
+                input.addEventListener('search', function () {
+                    if (!input.value) bersihkan();
+                });
+            })();
+        </script>
+
+        <!-- ===== SCRIPT FITUR BARU: KALKULATOR, TOMBOL MELAYANG, POP-UP, TIMER, SALIN KODE ===== -->
+        <script>
+            (function () {
+                /* ---------- Kalkulator Cicilan ---------- */
+                var kalkHarga = document.getElementById('kalkHarga');
+                var kalkBulan = document.getElementById('kalkBulan');
+                var kalkHasil = document.getElementById('kalkHasil');
+                var kalkTombol = document.getElementById('kalkTombolHitung');
+
+                function hitungCicilan() {
+                    var harga = parseFloat(kalkHarga.value);
+                    var bulan = parseInt(kalkBulan.value, 10);
+
+                    if (isNaN(harga) || harga <= 0) {
+                        kalkHasil.textContent = 'Masukkan harga laptop yang valid';
+                        return;
+                    }
+                    var cicilan = Math.round(harga / bulan);
+                    kalkHasil.textContent = 'Rp ' + cicilan.toLocaleString('id-ID') + ' / bulan';
+                }
+
+                kalkTombol.addEventListener('click', hitungCicilan);
+                kalkHarga.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); hitungCicilan(); }
+                });
+
+                /* ---------- Tombol Scroll ke Atas ---------- */
+                document.getElementById('btnKeAtas').addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                /* ---------- Pop-up Promo ---------- */
+                var overlay = document.getElementById('popupPromoOverlay');
+                var tombolTutup = document.getElementById('popupPromoTutup');
+
+                function bukaPopup() { overlay.classList.add('tampil'); }
+                function tutupPopup() { overlay.classList.remove('tampil'); }
+
+                setTimeout(bukaPopup, 1000);
+
+                tombolTutup.addEventListener('click', tutupPopup);
+                overlay.addEventListener('click', function (e) {
+                    if (e.target === overlay) tutupPopup();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && overlay.classList.contains('tampil')) tutupPopup();
+                });
+
+                /* ---------- Hitung Mundur 03:00:00 (berulang) ---------- */
+                var DURASI_AWAL = 3 * 60 * 60; // 3 jam dalam detik
+                var sisaDetik = DURASI_AWAL;
+                var timerEl = document.getElementById('popupPromoTimer');
+
+                function dua(n) { return String(n).padStart(2, '0'); }
+
+                function tampilTimer() {
+                    var j = Math.floor(sisaDetik / 3600);
+                    var m = Math.floor((sisaDetik % 3600) / 60);
+                    var s = sisaDetik % 60;
+                    timerEl.textContent = dua(j) + ' : ' + dua(m) + ' : ' + dua(s);
+                }
+
+                tampilTimer();
+                setInterval(function () {
+                    sisaDetik--;
+                    if (sisaDetik < 0) sisaDetik = DURASI_AWAL;
+                    tampilTimer();
+                }, 1000);
+
+                /* ---------- Salin Kode Voucher ---------- */
+                var tombolSalin = document.getElementById('popupPromoSalin');
+                var pesanSalin = document.getElementById('popupPromoPesan');
+                var kodeVoucher = document.getElementById('popupPromoKode').textContent.trim();
+                var timerPesan;
+
+                function tampilPesanSalin() {
+                    pesanSalin.textContent = '✅ Kode tersalin! Tempel di WA ya.';
+                    clearTimeout(timerPesan);
+                    timerPesan = setTimeout(function () { pesanSalin.textContent = ''; }, 4000);
+                }
+
+                function salinCadangan(teks) {
+                    var ta = document.createElement('textarea');
+                    ta.value = teks;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-1000px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (err) { }
+                    document.body.removeChild(ta);
+                    tampilPesanSalin();
+                }
+
+                tombolSalin.addEventListener('click', function () {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(kodeVoucher).then(tampilPesanSalin, function () {
+                            salinCadangan(kodeVoucher);
+                        });
+                    } else {
+                        salinCadangan(kodeVoucher);
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>
